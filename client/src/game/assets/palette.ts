@@ -84,8 +84,8 @@ export const PALETTES: Record<Theme, EnvPalette> = {
   // furnishings, lime highlights and terracotta pots.
   light: {
     outline: '#1f3a2c',
-    wallTop: '#21402f',
-    wallTopEdge: '#2f5640',
+    wallTop: '#3c5243',
+    wallTopEdge: '#4b6554',
     wallPaper: '#efe7cf',
     wallPaperAlt: '#e9e0c5',
     wainscot: '#cfdcc3',
