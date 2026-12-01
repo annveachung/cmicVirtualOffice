@@ -32,6 +32,8 @@ export interface EnvPalette {
   furnLight: string;
   fabricA: string; // sage
   fabricB: string; // dusty rose
+  /** The two-seater sofas. */
+  sofa: string;
   fabricC: string; // mustard
   metal: string;
   metalDark: string;
@@ -106,6 +108,7 @@ export const PALETTES: Record<Theme, EnvPalette> = {
     furnLight: '#ddb07f',
     fabricA: '#a99bd6',
     fabricB: '#9d8fd0',
+    sofa: '#7062b3',
     fabricC: '#c8e07a',
     metal: '#b9c4b2',
     metalDark: '#3d5c4c',
@@ -170,6 +173,7 @@ export const PALETTES: Record<Theme, EnvPalette> = {
     furnLight: '#8c6644',
     fabricA: '#655b8e',
     fabricB: '#5e5588',
+    sofa: '#655b8e',
     fabricC: '#7c9046',
     metal: '#56645a',
     metalDark: '#22362b',
