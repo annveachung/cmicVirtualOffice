@@ -212,7 +212,7 @@ const P: Partial<Record<Placement['type'], Painter>> = {
   },
 
   sofa(ctx, { pal, W, H, dir, v }) {
-    const f = [pal.fabricA, pal.fabricB, pal.fabricC][v % 3];
+    const f = [pal.sofa, pal.fabricB, pal.fabricC][v % 3];
     if (dir === 'up') {
       // seen from behind: seat cushions at the back, the tall backrest in front of whoever sits here
       const cw = (W - 12) / 2;
