@@ -295,7 +295,6 @@ export const PLACEMENTS: Placement[] = [
   P('yogaMat', 50, 24, { id: 'yoga-2', variant: 1 }),
   P('yogaMat', 51, 24, { id: 'yoga-3', variant: 2 }),
   P('weightBench', 54, 24, { id: 'bench' }),
-  P('waterCooler', 57, 24),
   P('pingPong', 50, 27, { id: 'ping-pong' }),
   P('punchingBag', 57, 27, { id: 'punching-bag' }),
 ];
