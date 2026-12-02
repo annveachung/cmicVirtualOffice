@@ -287,13 +287,12 @@ export const PLACEMENTS: Placement[] = [
   // ---- Gym ----
   P('mirrorLong', 48, 19, { w: 7, variant: 1 }), // one clean mirror wall behind the machines (up to the weight rack)
   // Laid out with a free tile between machines so nothing is crammed together.
-  // Back wall: two treadmills under the mirror, then the weight rack in the corner.
+  // Back wall, under the mirror: two treadmill + bike pairs, then the weight rack in the corner.
   P('treadmill', 49, 20, { id: 'treadmill-1' }),
+  P('exerciseBike', 50, 20, { id: 'bike-1' }),
   P('treadmill', 52, 20, { id: 'treadmill-2' }),
+  P('exerciseBike', 53, 20, { id: 'bike-2' }),
   P('weightRack', 55, 20, { id: 'weight-rack' }),
-  // Right wall, evenly spaced: two bikes, then the punching bag.
-  P('exerciseBike', 57, 22, { id: 'bike-1' }),
-  P('exerciseBike', 57, 25, { id: 'bike-2' }),
   P('punchingBag', 57, 28, { id: 'punching-bag' }),
   // Middle: yoga mats with a gap between each, the weight bench to their right.
   P('yogaMat', 49, 23, { id: 'yoga-1', variant: 0 }),
