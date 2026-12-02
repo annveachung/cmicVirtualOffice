@@ -127,7 +127,7 @@ export const PALETTES: Record<Theme, EnvPalette> = {
     sky: '#d8ebe4',
     bg: '#b9cbb2',
     rugColors: ['#5a7e63', '#a585b0'], // medium forest green, dusty plum-mauve
-    officeCarpets: ['#c2ad8b', '#9fb0c4', '#b89aa6'], // warm camel, powder blue-grey, muted mauve
+    officeCarpets: ['#d4aa70', '#709ad4', '#b89aa6'], // top: golden tan, middle: cornflower blue, bottom: muted mauve
     clubFloor: '#3d2754',
     clubFloorAlt: '#36224c',
     clubWall: '#5a3680',
