@@ -40,6 +40,93 @@ function legs(ctx: Ctx, pal: EnvPalette, xs: number[], y: number, h: number, col
   for (const x of xs) box(ctx, x, y, 3, h, color, pal.outline);
 }
 
+// Y2K ergonomic swivel chair templates (16x26): brushed chrome frame + translucent
+// candy-pastel shell + splayed 5-star caster base.
+const DESK_CHAIR_BASE = [
+  '......OWMO......',
+  '.....OOMMOO.....',
+  '...OOMWMMWMOO...',
+  '..OMSOOSSOOSMO..',
+  '..OKO.OKKO.OKO..',
+  '...O...OO...O...',
+  '................',
+] as const;
+
+const DESK_CHAIR_DOWN = [
+  '................',
+  '................',
+  '....OOOOOOOO....',
+  '...OMWWMMMMMO...',
+  '..OMLGLLLLCCMO..',
+  '..OMGLCCCCCCMO..',
+  '..OMLCCCCCCCMO..',
+  '..OMCCCCCCCCMO..',
+  '..OMCCCDDDCCMO..',
+  '...OMDDDDDDMO...',
+  '....OOMMMMOO....',
+  '.OO...OWMO...OO.',
+  'OWO.OOOOOOOO.OWO',
+  'OMOOLGGLLLCCOOMO',
+  'OMOLLCCCCCCCCOMO',
+  'OMOLCCCCCCCCCOMO',
+  '.OODDDDDDDDDDOO.',
+  '..OOMMWWMMMMOO..',
+  '...OOOOOOOOOO...',
+  ...DESK_CHAIR_BASE,
+] as const;
+
+const DESK_CHAIR_UP = [
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '....OOOOOOOO....',
+  '...OMWWMMMMMO...',
+  '..OMLGLLLLCCMO..',
+  '..OMGLCCCCCCMO..',
+  '..OMLCCCCCCCMO..',
+  '.OOMCCCCCCCCMOO.',
+  'OWOMCCCCCCCCMOWO',
+  'OMOMCCMWWMCCMOMO',
+  'OMOMCCCWMCCCMOMO',
+  '.OOMDDDWMDDDMOO.',
+  '..OOMMMWMMMMOO..',
+  '...OOMMWWMMOO...',
+  '....OOOWMOOO....',
+  ...DESK_CHAIR_BASE,
+] as const;
+
+const DESK_CHAIR_SIDE = [
+  '................',
+  '...........OOO..',
+  '..........OLGMO.',
+  '..........OLCMO.',
+  '..........OCCMO.',
+  '.........OLCCMO.',
+  '.........OCCCWO.',
+  '.........OCCCMO.',
+  '.........ODCCMO.',
+  '..........ODMMO.',
+  '...OOOOOO.OOMMO.',
+  '..OWMMMMMO.OMSO.',
+  '..OOOOOOMO.OMSO.',
+  '.......OMO.OMSO.',
+  '..OOOOOOOOOOMMO.',
+  '.OLGGLLLLCCCMMO.',
+  '.OLCCCCCCCCDMOO.',
+  '..OOMMWWMMMMOO..',
+  '...OOOOOOOOOO...',
+  ...DESK_CHAIR_BASE,
+] as const;
+
+export const DESK_CHAIR_TEMPLATES_FOR_TEST = {
+  down: DESK_CHAIR_DOWN,
+  up: DESK_CHAIR_UP,
+  side: DESK_CHAIR_SIDE,
+};
+
 // ----------------------------------------------------------------- painters --
 const P: Partial<Record<Placement['type'], Painter>> = {
   desk(ctx, { pal, oh, v, dir }) {
@@ -84,67 +171,25 @@ const P: Partial<Record<Placement['type'], Painter>> = {
   },
 
   /**
-   * Racing-style gaming chair: tall padded back with a headrest pillow, side
-   * wings, armrests and an accent stripe (a different colour per desk).
+   * Y2K ergonomic swivel chair: translucent candy-pastel shell framed in
+   * brushed chrome, glossy specular highlight, curved silver armrests and a
+   * splayed 5-star caster base (a different Y2K accent colour per desk).
    */
-  deskChair(ctx, { pal, v, dir, W }) {
-    const body = mix(pal.metalDark, pal.outline, 0.55);
-    const hi = shade(body, 0.22);
+  deskChair(ctx, { pal, v, dir }) {
     const acc = accent(pal, v + 5);
-    const pillow = shade(acc, 0.35);
-    const base = () => {
-      rect(ctx, 7, 19, 2, 3, pal.metalDark); // gas lift
-      box(ctx, 2, 21, 12, 3, pal.metalDark, pal.outline); // star base
-      px(ctx, 2, 24, pal.outline);
-      px(ctx, 7, 24, pal.outline);
-      px(ctx, 13, 24, pal.outline);
+    const colors: Record<string, string> = {
+      O: pal.outline,
+      C: acc,
+      L: shade(acc, 0.34),
+      G: mix(acc, pal.paper, 0.72),
+      D: shade(acc, -0.22),
+      M: pal.metalLight,
+      S: pal.metal,
+      W: pal.paper,
+      K: pal.metalDark,
     };
-
-    if (dir === 'down') {
-      // facing the camera: backrest behind the sitter
-      base();
-      roundBox(ctx, 3, 0, 10, 16, body, pal.outline);
-      rect(ctx, 4, 2, 1, 12, hi); // side wings
-      rect(ctx, 11, 2, 1, 12, hi);
-      rect(ctx, 7, 1, 2, 13, acc); // racing stripe
-      roundBox(ctx, 5, 2, 6, 3, pillow, pal.outline); // headrest pillow
-      roundBox(ctx, 5, 9, 6, 3, shade(acc, -0.1), pal.outline); // lumbar cushion
-      box(ctx, 0, 10, 3, 6, body, pal.outline); // armrests
-      box(ctx, 13, 10, 3, 6, body, pal.outline);
-      hline(ctx, 1, 11, 1, acc);
-      hline(ctx, 14, 11, 1, acc);
-      roundBox(ctx, 2, 13, 12, 7, body, pal.outline); // seat
-      hline(ctx, 3, 14, 10, hi);
-      rect(ctx, 7, 14, 2, 5, acc);
-      return;
-    }
-
-    if (dir === 'up') {
-      // seen from behind: the backrest is in front of the sitter
-      base();
-      roundBox(ctx, 2, 10, 12, 7, body, pal.outline); // seat edges
-      box(ctx, 0, 9, 3, 6, body, pal.outline); // armrests
-      box(ctx, 13, 9, 3, 6, body, pal.outline);
-      roundBox(ctx, 3, 6, 10, 15, body, pal.outline); // back of the backrest
-      rect(ctx, 4, 8, 1, 11, hi);
-      rect(ctx, 11, 8, 1, 11, hi);
-      rect(ctx, 7, 7, 2, 12, acc);
-      hline(ctx, 5, 8, 6, pillow); // headrest strap
-      px(ctx, 7, 16, pal.paper); // little logo
-      px(ctx, 8, 16, pal.paper);
-      return;
-    }
-
-    // side view (drawn facing left; mirrored for right)
-    const f = (x: number, w: number) => (dir === 'right' ? W - x - w : x);
-    base();
-    roundBox(ctx, f(1, 12), 14, 12, 5, body, pal.outline); // seat
-    hline(ctx, f(2, 10), 15, 10, acc);
-    box(ctx, f(2, 8), 11, 8, 2, body, pal.outline); // armrest
-    vline(ctx, f(5, 1), 13, 2, pal.outline);
-    roundBox(ctx, f(10, 5), 0, 5, 18, body, pal.outline); // backrest behind the sitter
-    vline(ctx, f(12, 1), 2, 14, acc);
-    roundBox(ctx, f(9, 3), 2, 3, 4, pillow, pal.outline); // headrest pillow
+    const template = dir === 'down' ? DESK_CHAIR_DOWN : dir === 'up' ? DESK_CHAIR_UP : DESK_CHAIR_SIDE;
+    drawTemplate(ctx, template, 0, 0, colors, dir === 'right');
   },
 
   chair(ctx, { pal, dir, v }) {

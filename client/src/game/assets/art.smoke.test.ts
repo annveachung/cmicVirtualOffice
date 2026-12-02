@@ -58,6 +58,14 @@ describe('generated art', () => {
       }
   });
 
+  it('draws the Y2K desk chairs from well-formed 16x26 templates', async () => {
+    const { DESK_CHAIR_TEMPLATES_FOR_TEST } = await import('./furnitureArt');
+    for (const [dir, rows] of Object.entries(DESK_CHAIR_TEMPLATES_FOR_TEST)) {
+      expect(rows, `deskChair ${dir}`).toHaveLength(26);
+      for (const r of rows) expect(r.length, `deskChair ${dir}: ${r}`).toBe(16);
+    }
+  });
+
   it('paints the background, sunbeams and glows', async () => {
     const { paintBackground, paintSunbeams, paintGlow } = await import('./backgroundArt');
     const { PALETTES } = await import('./palette');
