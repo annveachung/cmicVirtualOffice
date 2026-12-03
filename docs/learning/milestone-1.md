@@ -125,11 +125,12 @@ map's bounds, so nothing is ever unreachable. Matching the content's shape to th
 than any camera setting could.
 
 ## 20. Restyling without touching behaviour
-Turning every office chair into a gaming chair changed **one painter function** (`deskChair` in
-`furnitureArt.ts`) and switched the meeting room's chairs to that type in the map data. Sitting,
-depth sorting and seat positions didn't change at all, because they depend on the furniture's
-*type and direction*, not on how it looks. That's the payoff of separating "what it is" (data)
-from "how it's drawn" (painters): visual redesigns are cheap and can't break gameplay.
+Turning every office chair into a gaming chair — and later restyling them again into Y2K chrome
+swivel chairs — changed **one painter function** (`deskChair` in `furnitureArt.ts`) and switched the
+meeting room's chairs to that type in the map data. Sitting, depth sorting and seat positions didn't
+change at all, because they depend on the furniture's *type and direction*, not on how it looks.
+That's the payoff of separating "what it is" (data) from "how it's drawn" (painters): visual
+redesigns are cheap and can't break gameplay.
 
 ## 21. Build the reusable piece, not the one-off
 "Show '...' when presenting" could have been a hard-coded text above one character. Instead it's a
