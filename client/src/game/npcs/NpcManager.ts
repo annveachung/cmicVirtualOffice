@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import {
   CAT_NAP_TILES,
-  RECEPTIONIST_TILE,
   TILE,
   VACUUM_ROUTE,
   coachRoams,
@@ -28,7 +27,7 @@ import { SpeechBubble } from '../characters/SpeechBubble';
 import { DEPTH, NIGHT_TINT } from '../constants';
 
 /**
- * The office's NPCs: the critters (Mochi the cat + raccoons Ziggy and Pudding), Roomby the robot vacuum, Kit at reception and Coach Rio in the gym. Each is a tiny state machine (idle → walk → do a
+ * The office's NPCs: the critters (Mochi the cat + raccoons Ziggy and Pudding), Roomby the robot vacuum, and Coach in the gym. Each is a tiny state machine (idle → walk → do a
  * thing → idle…). They run on this screen for now; in Milestone 2 the server
  * will run them so everyone sees the same critters in the same places.
  */
@@ -140,67 +139,14 @@ class Vacuum implements Npc {
   }
 }
 
-// ---------------------------------------------------------- Kit (reception) ----
-
-const TIPS = [
-  'Meal boxes: breakfast 9–11, lunch 12–2 🍱',
-  'Set your status in the top bar so people know 💬',
-  'Press T for night mode 🌙',
-  'The Potato Club has karaoke — try the mic 🎤',
-  'Mr. Potato loves visitors 🥔',
-  'Need a break? The lounge sofas are comfy 🛋️',
-  'Step on this mat when you head home 👋',
-];
-
-class Receptionist implements Npc {
-  readonly verb = 'talk to Kit';
-  private readonly person: Character;
-  private tip = 0;
-
-  constructor(scene: Phaser.Scene, playerName: string) {
-    const look: Appearance = { skin: 2, hairStyle: 2, hairColor: 0, outfit: 5 }; // bun, cream outfit
-    this.person = new Character(scene, look, 'Kit', { isLocal: false });
-    const p = tileCenter(RECEPTIONIST_TILE);
-    this.person.setPosition(p.x, p.y);
-    this.person.setMotion('down', 'idle');
-    // greet you once the welcome title has played
-    scene.time.delayedCall(3800, () => this.person.say(`Welcome back, ${playerName}! ☀️`, 4500));
-  }
-
-  get x() {
-    return this.person.x;
-  }
-  get y() {
-    return this.person.y;
-  }
-
-  update() {}
-
-  interact() {
-    this.person.say(TIPS[this.tip++ % TIPS.length], 4500);
-  }
-
-  setTheme(t: Theme) {
-    this.person.setTheme(t);
-  }
-
-  setLabelScale(s: number) {
-    this.person.setLabelScale(s);
-  }
-
-  destroy() {
-    this.person.destroy();
-  }
-}
-
-// ---------------------------------------------------------------- Coach Rio ----
+// ------------------------------------------------------------------- Coach ----
 
 const ACTIVE: ReadonlySet<CharacterPose> = new Set(['run', 'pedal', 'lift', 'benchPress', 'stretch', 'punch']);
 const CHEERS = ['One more rep! 💪', "You're crushing it! 🔥", 'Breathe in… and out 🌬️', 'Looking strong! ⭐', 'Keep that pace! 🏃', 'Nice form! 👌'];
 const NUDGES = ['Grab a treadmill! 🏃', 'The bikes are free 🚲', 'Try the punching bag! 🥊', 'Yoga mat is open 🧘'];
 
 class Coach implements Npc {
-  readonly verb = 'talk to Coach Rio';
+  readonly verb = 'talk to Coach';
   private readonly person: Character;
   private readonly walker: Walker;
   private readonly roam: TilePos[];
@@ -209,7 +155,7 @@ class Coach implements Npc {
 
   constructor(scene: Phaser.Scene, grid: CollisionGrid) {
     const look: Appearance = { skin: 3, hairStyle: 3, hairColor: 4, outfit: 1 }; // spiky hair, rose tank top
-    this.person = new Character(scene, look, 'Coach Rio', { isLocal: false, build: 'buff' }); // the muscly build
+    this.person = new Character(scene, look, 'Coach', { isLocal: false, build: 'buff' }); // the muscly build
     this.roam = walkableTiles(grid, coachRoams);
     const p = tileCenter(pick(this.roam));
     this.walker = new Walker(grid, p.x, p.y, 60);
@@ -277,7 +223,7 @@ export class NpcManager {
   /** Set by the scene: is the player using (or walking to) this seat? */
   seatBusy: (id: string) => boolean = () => false;
 
-  constructor(scene: Phaser.Scene, grid: CollisionGrid, playerName: string) {
+  constructor(scene: Phaser.Scene, grid: CollisionGrid) {
     registerNpcArt(scene);
     this.roomby = new Vacuum(scene, grid);
     // each starts on a different cosy spot; a seat is busy if you OR another critter has it
@@ -285,7 +231,7 @@ export class NpcManager {
       const busy = (id: string) => this.seatBusy(id) || this.critters.some((c) => c.name !== name && c.seatId === id);
       return new Critter(scene, grid, this.roomby, busy, name, SPECIES[kind], CAT_NAP_TILES[(i * 2) % CAT_NAP_TILES.length]);
     });
-    this.npcs = [...this.critters, this.roomby, new Receptionist(scene, playerName), new Coach(scene, grid)];
+    this.npcs = [...this.critters, this.roomby, new Coach(scene, grid)];
   }
 
   /**

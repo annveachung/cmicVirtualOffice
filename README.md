@@ -23,7 +23,6 @@ For fun and informal bonding, not productivity monitoring.
 - **Pantry**: breakfast boxes from 9:00 to 11:00 and lunch boxes from 12:00 to 14:00.
 - **The Potato Club**: put on the potato suit, poke Mr. Potato and unlock silly achievements.
 - **Office residents**:
-  - **Kit** at reception, with tips.
   - **Coach** in the gym, who gives you a workout buff.
   - **Roomby** the robot vacuum, which you can ride.
   - **Mochi** the cat and the raccoons **Ziggy** and **Pudding**, who nap, perch on furniture, work out, dance, chase Roomby and dig through bins. You can pick them up and carry them.
@@ -86,7 +85,7 @@ client/            # React + Vite + Phaser 3
     camera/        # CameraRig (fit-to-screen zoom, intro pan)
     characters/    # Character (sprite + shadow + name tag)
     doors/         # OfficeDoors (knock to enter private offices)
-    npcs/          # NpcManager: Kit, Coach, Roomby + critters/ (cat & raccoons)
+    npcs/          # NpcManager: Coach, Roomby + critters/ (cat & raccoons)
     club/          # The Potato Club: content and achievements
     movement/      # PlayerController (keyboard + click-to-move)
     net/           # RemotePlayers (draws colleagues, smooths their movement)

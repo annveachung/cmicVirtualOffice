@@ -248,7 +248,7 @@ const BODY_SIDE_TOP = [
   '.....OPPPPO.....',
 ];
 /**
- * Muscular build (used by Coach Rio): a tank top, broad shoulders and bulging
+ * Muscular build (used by Coach): a tank top, broad shoulders and bulging
  * biceps on bare arms. Same rows as the regular body.
  */
 const BUFF_FRONT_TOP = [

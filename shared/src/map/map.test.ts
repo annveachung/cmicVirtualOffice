@@ -256,9 +256,9 @@ describe('activity spots', () => {
   });
 
   it('gives the NPCs reachable homes, routes and roaming areas', async () => {
-    const { VACUUM_ROUTE, RECEPTIONIST_TILE, CAT_NAP_TILES, walkableTiles, catRoams, coachRoams } = await import('./npcs.js');
+    const { VACUUM_ROUTE, CAT_NAP_TILES, walkableTiles, catRoams, coachRoams } = await import('./npcs.js');
     const reach = reachableFromSpawn();
-    for (const t of [...VACUUM_ROUTE, RECEPTIONIST_TILE, ...CAT_NAP_TILES])
+    for (const t of [...VACUUM_ROUTE, ...CAT_NAP_TILES])
       expect(reach.has(t.ty * MAP_W + t.tx), `${t.tx},${t.ty}`).toBe(true);
     expect(walkableTiles(grid, catRoams).length).toBeGreaterThan(100);
     expect(walkableTiles(grid, coachRoams).length).toBeGreaterThan(20);
