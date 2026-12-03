@@ -74,7 +74,7 @@ describe('generated art', () => {
     expect(() => paintGlow(10, '#ffcc88')).not.toThrow();
   });
 
-  it('builds the muscular build sheet (Coach Rio)', async () => {
+  it('builds the muscular build sheet (Coach)', async () => {
     const { buildCharacterSheet } = await import('./characterArt');
     expect(() => buildCharacterSheet({ skin: 3, hairStyle: 3, hairColor: 4, outfit: 1 }, 'buff')).not.toThrow();
   });

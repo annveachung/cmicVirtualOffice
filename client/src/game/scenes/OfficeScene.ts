@@ -110,7 +110,7 @@ export class OfficeScene extends Phaser.Scene {
     this.tweens.add({ targets: this.marker, scale: { from: 1, to: 0.6 }, yoyo: true, repeat: -1, duration: 420 });
     this.controller.onPathEnd = () => this.marker.setVisible(false);
     this.club = new PotatoClub(this, this.player, this.controller, this.office);
-    this.npcs = new NpcManager(this, this.grid, name);
+    this.npcs = new NpcManager(this, this.grid);
     this.npcs.setTheme(theme);
 
     // Multiplayer: draw colleagues, and tell them what you say / react / wear.

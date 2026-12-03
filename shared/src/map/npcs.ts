@@ -22,9 +22,6 @@ export const VACUUM_ROUTE: TilePos[] = [
   { tx: 16, ty: 18 },
 ];
 
-/** Receptionist: stands just left of the entrance mat, facing the room. */
-export const RECEPTIONIST_TILE: TilePos = { tx: 22, ty: 29 };
-
 /** Cosy spots where the cat likes to nap (rugs and sunny corners). */
 export const CAT_NAP_TILES: TilePos[] = [
   { tx: 12, ty: 6 },
