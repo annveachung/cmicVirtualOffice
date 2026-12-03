@@ -61,6 +61,7 @@ If `localhost` doesn't resolve in your browser, try `npm run dev -w client -- --
 ### Letting colleagues in
 
 - **Same Wi-Fi / office network**: run `npm run dev -w server` and `npm run dev -w client -- --host`, then share the `Network:` address Vite prints.
+- **Quick remote share (temporary)**: expose your local dev app with a tunnel such as `cloudflared tunnel --url http://localhost:5173` or `ngrok http 5173`.
 - **Hosted**: `npm run build && npm start` runs one Node process on `$PORT` (default 3001) that serves the app *and* the office. Any Node host with WebSockets works (Render, Railway, Fly.io…).
 
 ## Repository layout
