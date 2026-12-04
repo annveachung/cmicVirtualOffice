@@ -79,7 +79,8 @@ paid off here:
 
 ## 10. One process in production
 In development, **Vite** serves the app on :5173 and **proxies** `/socket.io` to the server on
-:3001, so the browser only talks to one address. In production, `npm start` runs only the server.
+:3001, so the browser only talks to one address (pass `--host` to Vite when sharing on local Wi-Fi,
+and restart Vite if the proxy config changes). In production, `npm start` runs only the server.
 It serves the built app from `client/dist` and runs Socket.IO on the same port, so it can be
 hosted as a single service.
 
